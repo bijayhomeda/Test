@@ -33,14 +33,14 @@ ROOT = Path(__file__).resolve().parent.parent
 COLUMN_ALIASES = {
     "campaign_id": ["campaign id", "campaignid"],
     "campaign_name": ["campaign name", "campaign", "campaignname"],
-    "ad_group": ["ad group name", "adgroup name", "ad group", "adgroup"],
+    "ad_group": ["adgroup name", "ad group name", "ad group", "adgroup"],
     "search_term": ["search term", "query", "search query", "keyword query", "customer search term", "search terms"],
     "keyword": ["keyword", "targeted keyword", "keyword text"],
     "views": ["views", "impressions"],
     "clicks": ["clicks"],
-    "spend": ["ad spend", "spend", "cost", "spends", "total spend"],
-    "orders": ["total converted units", "units sold", "orders", "conversions", "total units",
-               "direct units sold", "converted units"],
+    "spend": ["sumcost", "ad spend", "spend", "cost", "spends", "total spend"],
+    "orders": ["direct units sold", "total converted units", "units sold", "orders", "conversions",
+               "total units", "converted units"],
     "indirect_orders": ["indirect units sold", "indirect converted units"],
     "revenue": ["total revenue", "revenue", "sales", "direct revenue", "gmv", "total gmv"],
     "indirect_revenue": ["indirect revenue"],
@@ -93,7 +93,9 @@ def load_report(path: Path) -> pd.DataFrame:
             out[f] = 0.0
     out["orders"] = out["orders"] + out["indirect_orders"]
     out["revenue"] = out["revenue"] + out["indirect_revenue"]
-    out["search_term"] = out["search_term"].astype(str).str.strip().str.lower()
+    out["search_term"] = (out["search_term"].astype(str)
+                          .str.replace(r"[\x00-\x1f\x7f]", " ", regex=True)
+                          .str.replace(r"\s+", " ", regex=True).str.strip().str.lower())
     out["campaign_name"] = out["campaign_name"].astype(str).str.strip()
     if "campaign_id" not in out:
         out["campaign_id"] = ""
@@ -156,6 +158,9 @@ def main():
     settings, camps, globals_ = load_config()
     rules = settings["waste_rules"]
     df = load_report(args.report)
+    # Flipkart lists every search that showed an ad; most never got a click
+    # and cost nothing. Only search terms that spent money matter here.
+    df = df[df["spend"] > 0]
 
     agg = (df.groupby(["campaign_id", "campaign_name", "search_term"], dropna=False)
              [["views", "clicks", "spend", "orders", "revenue"]].sum().reset_index())
@@ -197,7 +202,7 @@ def main():
             ws.freeze_panes = "A2"
 
     unknown = sorted(set(agg.loc[agg["product"] == "(not in campaigns.yaml)", "campaign_name"]))
-    print(f"Report rows: {len(df)} | campaigns: {agg.campaign_name.nunique()} | search terms: {len(agg)}")
+    print(f"Rows with spend: {len(df)} | campaigns: {agg.campaign_name.nunique()} | search terms: {len(agg)}")
     print(summary.to_string(index=False))
     if unknown:
         print("\nCampaigns missing from config/campaigns.yaml (relevance judged by Claude):")
