@@ -1,0 +1,12 @@
+# Words that are unrelated to every product you sell.
+# A search term containing any of these is a negative candidate in every campaign.
+# One per line. Lines starting with # are ignored.
+free
+job
+jobs
+recipe
+meaning
+how to make
+diy
+second hand
+used

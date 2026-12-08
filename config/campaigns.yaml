@@ -1,0 +1,15 @@
+# One entry per campaign. The agent uses this to judge whether a search term
+# is related to the product. Campaigns not listed here are judged from their
+# name and the products in them, and the agent will ask you to confirm.
+#
+# protected_terms: words that make a search term "related". A related term is
+#   NEVER added as a negative, even if it performs badly; it is flagged for a
+#   bid review instead.
+# negative_hints: words that mark a search term as unrelated for this product.
+
+campaigns:
+  - campaign_name: "Rosemary Hydrosol Spray"      # example: edit to match yours
+    campaign_id: ""
+    product: "Rosemary hydrosol hair spray"
+    protected_terms: [rosemary, hydrosol, "hair spray", "hair growth", "hair mist", "rosemary water", "hair fall", scalp]
+    negative_hints: ["hair colour", "hair color", "hair dye", "hair powder", henna, mehndi, "hair gel", "hair wax", shampoo, conditioner, "rose water", "rosewater", seeds, plant, sapling, "dried rosemary", cooking, tea]

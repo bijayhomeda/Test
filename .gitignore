@@ -1,0 +1,9 @@
+# Raw Flipkart reports and generated outputs hold your sales data.
+# They are kept out of git while this repository is public.
+# Once the repository is private, you can remove these two lines to store them.
+reports/*
+outputs/*
+!reports/.gitkeep
+!outputs/.gitkeep
+__pycache__/
+*.pyc

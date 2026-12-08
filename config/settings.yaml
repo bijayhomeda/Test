@@ -1,0 +1,17 @@
+# Rules for deciding when a search term is "wasting money".
+# A search term is flagged when it matches ANY of the rules below.
+waste_rules:
+  min_spend_no_orders: 100     # spent at least this much (Rs.) with zero orders
+  min_clicks_no_orders: 15     # got at least this many clicks with zero orders
+  max_roi: 1.0                 # ROI (revenue / spend) below this, once spend >= min_spend_for_roi
+  min_spend_for_roi: 200
+
+# Report window
+lookback_days: 30
+
+# Safety: the agent never adds negatives without your approval unless this is true.
+auto_apply: false
+
+# Match type to use when adding negatives in Flipkart (exact or phrase).
+# "phrase" blocks the term inside longer searches too; use it for clearly unrelated words.
+default_negative_match: exact

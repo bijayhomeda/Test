@@ -1,0 +1,12 @@
+Search Term Report (SAMPLE DATA - made up for testing)
+Campaign ID,Campaign Name,Ad Group Name,Query,Views,Clicks,Ad Spend,Direct Units Sold,Indirect Units Sold,Direct Revenue,Indirect Revenue
+C1001,Rosemary Hydrosol Spray,AG1,rosemary water for hair,12000,340,2450,4,1,1800,450
+C1001,Rosemary Hydrosol Spray,AG1,rosemary hair spray,9000,260,1600,12,2,5400,900
+C1001,Rosemary Hydrosol Spray,AG1,hair colour,5000,80,620,0,0,0,0
+C1001,Rosemary Hydrosol Spray,AG1,hair powder for volume,3000,40,310,0,0,0,0
+C1001,Rosemary Hydrosol Spray,AG1,rose water for face,4200,55,410,0,0,0,0
+C1001,Rosemary Hydrosol Spray,AG1,rosemary seeds,1500,22,180,0,0,0,0
+C1001,Rosemary Hydrosol Spray,AG1,onion oil,2600,30,240,0,0,0,0
+C1001,Rosemary Hydrosol Spray,AG1,hydrosol,800,10,60,1,0,450,0
+C2002,Kumkumadi Face Oil,AG1,kumkumadi oil,7000,200,1500,9,0,4500,0
+C2002,Kumkumadi Face Oil,AG1,face wash for men,3000,45,380,0,0,0,0
